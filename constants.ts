@@ -20,6 +20,9 @@ export const SKILLS: Skill[] = [
   { name: "Machine Learning", category: "Analysis" },
   { name: "Deep Learning (TensorFlow)", category: "Analysis" },
   { name: "Tableau", category: "Tools" },
+  { name: "Power BI", category: "Tools" },
+  { name: "DAX", category: "Tools" },
+  { name: "Power Query", category: "Tools" },
   { name: "Plotly", category: "Tools" },
   { name: "Excel", category: "Tools" },
   { name: "Pandas/NumPy", category: "Core" },
@@ -179,11 +182,22 @@ export const PROJECTS: Project[] = [
     demoUrl: "https://querymate-ttog.onrender.com/",
     githubUrl: "https://github.com/KaungSiThu-Sallius/QueryMate.git",
     demoLabel: "View Live Project"
+  },
+  {
+    id: 13,
+    title: "Olist E-Commerce Fulfilment Control Tower",
+    description: "An end-to-end Power BI portfolio project analysing 99K marketplace orders across delivery performance, seller and product risk, freight economics, and customer experience. Built with nine interconnected source tables, Power Query, a relational data model, and DAX measures.",
+    category: "Power BI",
+    tags: ["Power BI", "DAX", "Power Query", "Data Modeling", "Dashboard"],
+    imageUrl: "./assets/olist_powerbi_portfolio.png",
+    githubUrl: "https://github.com/KaungSiThu-Sallius/olist-fulfilment-control-tower-powerbi.git",
+    demoUrl: "./assets/olist_powerbi_portfolio.pdf",
+    demoLabel: "View Project PDF"
   }
 
 ];
 
-export const PROJECT_CATEGORIES = ["All", "Python/Machine Learning", "LLM", "Tableau", "Excel", "SQL"];
+export const PROJECT_CATEGORIES = ["All", "Python/Machine Learning", "LLM", "Tableau", "Power BI", "Excel", "SQL"];
 
 export const BLOG_POSTS: BlogPost[] = [
   {

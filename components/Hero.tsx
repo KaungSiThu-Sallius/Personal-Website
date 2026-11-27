@@ -1,8 +1,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Download, ChevronDown, X, BarChart2, BrainCircuit, ArrowRight } from 'lucide-react';
+import { Download, ChevronDown, X, BarChart2, BrainCircuit } from 'lucide-react';
 import { USER_INFO } from '../constants';
-import { PortfolioTrack } from '../types';
 
 const ResumeModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -121,12 +120,8 @@ const ResumeModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   );
 };
 
-const Hero: React.FC<{ onSelectTrack: (track: PortfolioTrack) => void }> = ({ onSelectTrack }) => {
+const Hero: React.FC = () => {
   const [showResumeModal, setShowResumeModal] = useState(false);
-  const selectTrack = (track: PortfolioTrack) => {
-    onSelectTrack(track);
-    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-  };
 
   return (
     <>
@@ -167,64 +162,20 @@ const Hero: React.FC<{ onSelectTrack: (track: PortfolioTrack) => void }> = ({ on
               Turning complex data into useful insights—from SQL analysis and dashboards to predictive models and machine learning.
             </p>
 
-            <div className="grid w-full max-w-4xl grid-cols-1 gap-4 text-left md:grid-cols-2">
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md">
-                <div className="mb-3 flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                    <BarChart2 aria-hidden="true" size={22} />
-                  </span>
-                  <div>
-                    <h2 className="font-semibold text-slate-800">Data Analyst</h2>
-                    <p className="text-sm text-slate-500">SQL · Tableau · Excel</p>
-                  </div>
-                </div>
-                <p className="mb-4 text-sm leading-relaxed text-slate-600">Explore dashboards, business analysis, and data-driven insights.</p>
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={() => selectTrack('analyst')}
-                    className="inline-flex items-center font-semibold text-sage-700 hover:text-sage-900"
-                  >
-                    Explore analyst projects <ArrowRight aria-hidden="true" size={16} className="ml-1" />
-                  </button>
-                  <a
-                    href="/Data Analyst Resume (Kaung Si Thu).pdf"
-                    download="Data Analyst Resume - Kaung Si Thu.pdf"
-                    className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-sage-700"
-                  >
-                    <Download aria-hidden="true" size={15} className="mr-1" /> Resume
-                  </a>
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md">
-                <div className="mb-3 flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
-                    <BrainCircuit aria-hidden="true" size={22} />
-                  </span>
-                  <div>
-                    <h2 className="font-semibold text-slate-800">Data Scientist</h2>
-                    <p className="text-sm text-slate-500">Python · ML · AI</p>
-                  </div>
-                </div>
-                <p className="mb-4 text-sm leading-relaxed text-slate-600">Explore predictive modeling, machine learning, and data products.</p>
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={() => selectTrack('scientist')}
-                    className="inline-flex items-center font-semibold text-sage-700 hover:text-sage-900"
-                  >
-                    Explore data science projects <ArrowRight aria-hidden="true" size={16} className="ml-1" />
-                  </button>
-                  <a
-                    href="/Data Science Resume (Kaung Si Thu).pdf"
-                    download="Data Science Resume - Kaung Si Thu.pdf"
-                    className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-sage-700"
-                  >
-                    <Download aria-hidden="true" size={15} className="mr-1" /> Resume
-                  </a>
-                </div>
-              </div>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#projects"
+                className="inline-flex items-center rounded-full bg-slate-800 px-6 py-3 text-sm font-semibold text-white shadow-md transition-colors hover:bg-sage-700"
+              >
+                Explore Projects
+              </a>
+              <button
+                type="button"
+                onClick={() => setShowResumeModal(true)}
+                className="inline-flex items-center rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:border-sage-300 hover:text-sage-700"
+              >
+                <Download aria-hidden="true" size={16} className="mr-2" /> Download Resume
+              </button>
             </div>
 
             <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-slate-500">
