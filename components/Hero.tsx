@@ -159,7 +159,7 @@ const Hero: React.FC = () => {
             </p>
 
             <p className="text-slate-600 mb-8 max-w-2xl mx-auto leading-relaxed">
-              Turning complex data into useful insights—from SQL analysis and dashboards to predictive models and machine learning.
+              Turning complex data into useful insights from SQL analysis and dashboards to predictive models and machine learning.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3">
