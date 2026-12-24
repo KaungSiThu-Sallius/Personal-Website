@@ -2,6 +2,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Download, ChevronDown, X, BarChart2, BrainCircuit } from 'lucide-react';
 import { USER_INFO } from '../constants';
+import { useReducedMotion } from '../hooks/useReducedMotion';
+import InteractivePortrait from './InteractivePortrait';
+import NeuralBackground from './NeuralBackground';
 
 const ResumeModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -120,6 +123,64 @@ const ResumeModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   );
 };
 
+const ROLES = ['Data Analyst', 'BI Analyst', 'Junior Data Scientist', 'ML Engineer'];
+
+const TypingRoleSwitcher: React.FC = () => {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [charCount, setCharCount] = useState(ROLES[0].length);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    const currentRole = ROLES[roleIndex];
+
+    let delay = isDeleting ? 36 : 68;
+    if (!isDeleting && charCount === currentRole.length) {
+      delay = 1900;
+    } else if (isDeleting && charCount === 0) {
+      delay = 260;
+    }
+
+    const timer = window.setTimeout(() => {
+      if (!isDeleting) {
+        if (charCount < currentRole.length) {
+          setCharCount((c) => c + 1);
+        } else {
+          setIsDeleting(true);
+        }
+      } else if (charCount > 0) {
+        setCharCount((c) => c - 1);
+      } else {
+        setIsDeleting(false);
+        setRoleIndex((i) => (i + 1) % ROLES.length);
+      }
+    }, delay);
+
+    return () => clearTimeout(timer);
+  }, [charCount, isDeleting, roleIndex, reducedMotion]);
+
+  if (reducedMotion) {
+    return (
+      <>
+        Data Analyst <span aria-hidden="true">·</span> Data Scientist
+      </>
+    );
+  }
+
+  const displayText = ROLES[roleIndex].slice(0, charCount);
+
+  return (
+    <>
+      <span className="sr-only">Data Analyst, BI Analyst, Junior Data Scientist, ML Engineer</span>
+      <span aria-hidden="true" className="inline-flex items-center justify-center min-h-[1.6em]">
+        <span className="text-sage-600 font-normal">{displayText}</span>
+        <span className="ml-0.5 inline-block w-[2px] h-[1.05em] bg-sage-500 animate-pulse" />
+      </span>
+    </>
+  );
+};
+
 const Hero: React.FC = () => {
   const [showResumeModal, setShowResumeModal] = useState(false);
 
@@ -135,27 +196,19 @@ const Hero: React.FC = () => {
           <div className="absolute bottom-0 left-0 w-72 h-72 bg-slate-200/30 rounded-full blur-3xl transform -translate-x-1/4"></div>
         </div>
 
+        <NeuralBackground />
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <div className="flex flex-col items-center">
             {/* Profile Image Wrapper */}
-            <div className="relative mb-8 group">
-              <div className="absolute inset-0 bg-sage-400 rounded-full blur opacity-20 group-hover:opacity-30 transition-opacity duration-500"></div>
-              <img
-                src={USER_INFO.profileImage}
-                alt={USER_INFO.name}
-                width="1122"
-                height="1402"
-                fetchPriority="high"
-                className="relative w-40 h-40 md:w-48 md:h-48 rounded-full object-cover border-4 border-white shadow-xl transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
+            <InteractivePortrait src={USER_INFO.profileImage} alt={USER_INFO.name} />
 
             <h1 className="text-4xl md:text-6xl font-serif font-bold text-slate-800 mb-4 tracking-tight">
               Hi, I'm {USER_INFO.name}.
             </h1>
 
             <p className="text-xl md:text-2xl text-slate-500 mb-6 font-light max-w-4xl mx-auto">
-              Data Analyst <span aria-hidden="true">·</span> Data Scientist
+              <TypingRoleSwitcher />
             </p>
 
             <p className="text-slate-600 mb-8 max-w-2xl mx-auto leading-relaxed">
